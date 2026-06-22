@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Swimmer's Yardage Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1628;
+    --navy-soft:#142238;
+    --pool:#e8f4f4;
+    --pool-deep:#d3e9e9;
+    --teal:#00a8a8;
+    --teal-dark:#007878;
+    --orange:#ff6b35;
+    --white:#ffffff;
+    --slate:#5a7a8a;
+    --slate-light:#8fa8b3;
+    --ink:#0d1b2a;
+
+    --display:'Oswald',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+
+    --maxw:780px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    background:var(--pool);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--teal-dark);}
+
+  ::selection{background:var(--teal);color:white;}
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Skip link / focus ---------- */
+  a:focus-visible, button:focus-visible, .tab:focus-visible{
+    outline:3px solid var(--orange);
+    outline-offset:2px;
+  }
+  .skip-link{
+    position:absolute; left:-999px; top:0;
+    background:var(--orange); color:white; padding:10px 16px;
+    font-family:var(--body); font-weight:600; z-index:999;
+  }
+  .skip-link:focus{left:8px; top:8px;}
+
+  /* ================= LAYOUT SHELL ================= */
+  .shell{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar / lane tabs ---------- */
+  .lanes{
+    width:230px;
+    flex-shrink:0;
+    background:var(--navy);
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    border-right:6px solid var(--teal);
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0, transparent 38px, rgba(255,255,255,0.025) 38px, rgba(255,255,255,0.025) 40px);
+  }
+  .lanes::-webkit-scrollbar{width:6px;}
+  .lanes::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);}
+
+  .lanes-head{
+    padding:22px 18px 14px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .lanes-head .mark{
+    font-family:var(--mono);
+    color:var(--orange);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:6px;
+  }
+  .lanes-head .title{
+    font-family:var(--display);
+    color:var(--white);
+    font-size:19px;
+    line-height:1.15;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+
+  .tab-group-label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate-light);
+    padding:16px 18px 6px;
+  }
+
+  .tab{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:7px 18px;
+    color:#c9dadf;
+    text-decoration:none;
+    font-size:13.5px;
+    font-family:var(--body);
+    border-left:3px solid transparent;
+    transition:background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .tab:hover{ background:rgba(255,255,255,0.05); color:var(--white); }
+  .tab.active{
+    background:rgba(0,168,168,0.14);
+    border-left-color:var(--teal);
+    color:var(--white);
+    font-weight:600;
+  }
+  .tab .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--teal);
+    width:18px;
+    flex-shrink:0;
+    text-align:right;
+  }
+
+  /* ---------- Main column ---------- */
+  .main{
+    flex:1;
+    min-width:0;
+  }
+
+  .container{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px 120px;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    background:var(--navy);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:72px 28px 64px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0, transparent 78px, rgba(255,255,255,0.035) 78px, rgba(255,255,255,0.035) 80px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:48px;
+    flex-wrap:wrap;
+  }
+  .hero-text{flex:1; min-width:280px;}
+  .hero-eyebrow{
+    font-family:var(--mono);
+    color:var(--orange);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin:0 0 16px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(36px, 6vw, 56px);
+    line-height:1.04;
+    font-weight:700;
+    margin:0 0 18px;
+    letter-spacing:0.01em;
+  }
+  .hero h1 .accent{color:var(--teal);}
+  .hero p{
+    color:#bcd2d8;
+    font-size:16.5px;
+    max-width:440px;
+    margin:0 0 26px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate-light);
+    letter-spacing:0.04em;
+  }
+  .hero-meta span{display:flex; align-items:center; gap:6px;}
+  .hero-meta .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block;}
+
+  /* ---- Pace clock (signature element) ---- */
+  .clock-wrap{
+    flex-shrink:0;
+    width:188px;
+    height:188px;
+    position:relative;
+  }
+  .clock-face{
+    width:100%; height:100%;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #16283f, var(--navy-soft) 70%);
+    border:3px solid rgba(0,168,168,0.5);
+    box-shadow:0 0 0 8px rgba(10,22,40,0.6), 0 18px 40px rgba(0,0,0,0.45);
+    position:relative;
+  }
+  .clock-face .tick{
+    position:absolute;
+    width:2px; height:9px;
+    background:rgba(255,255,255,0.4);
+    left:50%; top:4px;
+    transform-origin:1px 90px;
+  }
+  .clock-face .tick.major{ height:13px; width:3px; background:var(--teal); }
+  .clock-num{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:13px;
+    color:#9fc6c6;
+    transform:translate(-50%,-50%);
+  }
+  .hand{
+    position:absolute;
+    left:50%; top:50%;
+    transform-origin:50% 100%;
+    border-radius:3px;
+  }
+  .hand-sec{
+    width:2px; height:78px;
+    background:var(--orange);
+    margin-left:-1px; margin-top:-78px;
+    animation:sweep 60s linear infinite;
+  }
+  .clock-pivot{
+    position:absolute; left:50%; top:50%; width:9px; height:9px;
+    background:var(--orange); border-radius:50%; transform:translate(-50%,-50%);
+    box-shadow:0 0 6px rgba(255,107,53,0.7);
+  }
+  @keyframes sweep{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .clock-label{
+    text-align:center;
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--slate-light);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-top:14px;
+  }
+
+  /* ================= CONTENT TYPOGRAPHY ================= */
+  .intro-block{
+    background:var(--white);
+    border-left:4px solid var(--teal);
+    padding:22px 26px;
+    margin:40px 0 8px;
+    border-radius:2px;
+    font-size:15px;
+    color:#33495a;
+  }
+  .intro-block p{margin:0 0 12px;}
+  .intro-block p:last-child{margin-bottom:0;}
+
+  .part-divider{
+    margin:88px 0 36px;
+    text-align:center;
+    position:relative;
+  }
+  .part-divider .rope{
+    height:6px;
+    background:repeating-linear-gradient(90deg, var(--teal) 0 18px, var(--orange) 18px 22px, var(--teal) 22px 40px);
+    border-radius:3px;
+    margin-bottom:18px;
+  }
+  .part-divider .part-label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    margin-bottom:6px;
+  }
+  .part-divider h2{
+    font-family:var(--display);
+    font-size:clamp(26px,4vw,34px);
+    color:var(--navy);
+    margin:0;
+    font-weight:600;
+  }
+
+  section.chapter{
+    padding-top:56px;
+    margin-top:8px;
+    border-top:1px solid var(--pool-deep);
+  }
+  section.chapter:first-of-type{border-top:none;}
+
+  .chapter-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:8px;
+  }
+  .chapter-num{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--teal-dark);
+    font-weight:700;
+    background:var(--pool-deep);
+    padding:3px 9px;
+    border-radius:3px;
+    flex-shrink:0;
+  }
+  h2.chapter-title{
+    font-family:var(--display);
+    font-size:clamp(24px,3.4vw,30px);
+    color:var(--navy);
+    margin:0;
+    font-weight:600;
+    letter-spacing:0.005em;
+  }
+
+  h3.sub{
+    font-family:var(--display);
+    font-size:18px;
+    color:var(--navy);
+    font-weight:600;
+    margin:34px 0 6px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--pool-deep);
+  }
+  h3.sub .sub-num{ color:var(--teal-dark); margin-right:8px; font-family:var(--mono); font-size:15px;}
+
+  p{ margin:0 0 14px; font-size:15.5px; color:#1c2e3d; }
+
+  .term-list{ margin:0 0 18px; padding:0; list-style:none; }
+  .term-list li{
+    padding:10px 0 10px 18px;
+    border-left:3px solid var(--pool-deep);
+    margin-bottom:8px;
+    font-size:15px;
+  }
+  .term-list li strong{
+    font-family:var(--body);
+    color:var(--navy);
+    font-weight:700;
+  }
+
+  .plain-list{ margin:0 0 18px; padding-left:20px; }
+  .plain-list li{ margin-bottom:9px; font-size:15.5px; }
+  .plain-list li::marker{ color:var(--teal-dark); font-weight:700; }
+
+  .fault-callout{
+    background:#fff3ee;
+    border:1.5px solid #ffd2bd;
+    border-left:5px solid var(--orange);
+    border-radius:3px;
+    padding:14px 18px;
+    margin:16px 0 22px;
+    font-size:14.5px;
+  }
+  .fault-callout .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#c2491c;
+    font-weight:700;
+    display:block;
+    margin-bottom:5px;
+  }
+
+  /* ---------- Tables (scoreboard style) ---------- */
+  .table-wrap{
+    overflow-x:auto;
+    margin:18px 0 28px;
+    border-radius:6px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.04);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--white);
+    font-size:14px;
+    min-width:480px;
+  }
+  table caption{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--slate);
+    padding:0 0 8px;
+  }
+  thead th{
+    background:var(--navy);
+    color:var(--white);
+    font-family:var(--display);
+    font-weight:500;
+    text-align:left;
+    padding:11px 14px;
+    font-size:13px;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:10px 14px;
+    border-bottom:1px solid var(--pool-deep);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#f4faf9;}
+  td.mono, th.mono{font-family:var(--mono); white-space:nowrap;}
+  .table-wrap.numeric table{font-family:var(--mono); font-size:13.5px;}
+  .table-wrap.numeric td:first-child{font-weight:700; color:var(--navy);}
+
+  /* ---------- Workout blocks ---------- */
+  .workout-card{
+    background:var(--white);
+    border:1.5px solid var(--pool-deep);
+    border-radius:6px;
+    padding:22px 24px;
+    margin:18px 0 26px;
+  }
+  .workout-card h4{
+    font-family:var(--display);
+    font-size:16px;
+    color:var(--teal-dark);
+    margin:0 0 4px;
+    font-weight:600;
+  }
+  .workout-card .yardage{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    margin-bottom:14px;
+    display:block;
+  }
+  .workout-card dl{ margin:0; }
+  .workout-card dt{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--orange);
+    font-weight:700;
+    margin-top:10px;
+  }
+  .workout-card dd{ margin:2px 0 0; font-size:14.5px; }
+
+  /* ---------- Dryland template table ---------- */
+  .week-table td:nth-child(1){ font-family:var(--mono); font-weight:700; color:var(--teal-dark); white-space:nowrap; }
+
+  /* ---------- Back to top ---------- */
+  .top-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    text-decoration:none;
+    margin-top:18px;
+  }
+  .top-link:hover{ color:var(--teal-dark); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy);
+    color:var(--slate-light);
+    padding:40px 28px 50px;
+    text-align:center;
+    font-size:13px;
+  }
+  footer .rope{
+    height:6px;
+    max-width:var(--maxw);
+    margin:0 auto 28px;
+    background:repeating-linear-gradient(90deg, var(--teal) 0 18px, var(--orange) 18px 22px, var(--teal) 22px 40px);
+    border-radius:3px;
+  }
+  footer .foot-title{
+    font-family:var(--display);
+    color:var(--white);
+    font-size:15px;
+    margin-bottom:6px;
+  }
+
+  /* ---------- Mobile nav toggle ---------- */
+  .mobile-bar{
+    display:none;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--navy);
+    color:var(--white);
+    padding:14px 18px;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:4px solid var(--teal);
+  }
+  .mobile-bar .mb-title{
+    font-family:var(--display);
+    font-size:15px;
+    font-weight:600;
+  }
+  .mobile-bar button{
+    background:var(--teal);
+    color:var(--navy);
+    border:none;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:4px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:880px){
+    .shell{ flex-direction:column; }
+    .mobile-bar{ display:flex; }
+    .lanes{
+      position:fixed;
+      left:0; top:57px;
+      width:78vw;
+      max-width:280px;
+      height:calc(100vh - 57px);
+      transform:translateX(-100%);
+      transition:transform 0.25s ease;
+      z-index:49;
+      box-shadow:6px 0 24px rgba(0,0,0,0.3);
+    }
+    .lanes.open{ transform:translateX(0); }
+    .hero-inner{ flex-direction:column-reverse; align-items:flex-start; gap:32px; }
+    .clock-wrap{ width:140px; height:140px; align-self:center; }
+    .hero{ padding:36px 20px 44px; }
+    .container{ padding:0 18px 100px; }
+  }
+
+  @media (max-width:480px){
+    table{ min-width:420px; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="mobile-bar">
+  <span class="mb-title">Yardage Book</span>
+  <button id="navToggle" aria-expanded="false" aria-controls="laneNav">Sections</button>
+</div>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR NAV ============ -->
+  <nav class="lanes" id="laneNav" aria-label="Table of contents">
+    <div class="lanes-head">
+      <span class="mark">On Deck Reference</span>
+      <span class="title">The Swimmer's<br>Yardage Book</span>
+    </div>
+
+    <div class="tab-group-label">Part I — Strokes & Walls</div>
+    <a class="tab" href="#ch1"><span class="num">01</span>Freestyle</a>
+    <a class="tab" href="#ch2"><span class="num">02</span>Backstroke</a>
+    <a class="tab" href="#ch3"><span class="num">03</span>Breaststroke</a>
+    <a class="tab" href="#ch4"><span class="num">04</span>Butterfly</a>
+    <a class="tab" href="#ch5"><span class="num">05</span>Starts</a>
+    <a class="tab" href="#ch6"><span class="num">06</span>Turns</a>
+    <a class="tab" href="#ch7"><span class="num">07</span>Underwaters</a>
+
+    <div class="tab-group-label">Part II — Training</div>
+    <a class="tab" href="#ch8"><span class="num">08</span>Energy Systems</a>
+    <a class="tab" href="#ch9"><span class="num">09</span>Set Library</a>
+    <a class="tab" href="#ch10"><span class="num">10</span>Sample Workouts</a>
+    <a class="tab" href="#ch11"><span class="num">11</span>Dryland & Strength</a>
+    <a class="tab" href="#ch12"><span class="num">12</span>Periodization</a>
+
+    <div class="tab-group-label">Part III — Race & Mind</div>
+    <a class="tab" href="#ch13"><span class="num">13</span>Race Strategy</a>
+    <a class="tab" href="#ch14"><span class="num">14</span>Pacing</a>
+    <a class="tab" href="#ch15"><span class="num">15</span>Mental Prep</a>
+
+    <div class="tab-group-label">Part IV — Quick Reference</div>
+    <a class="tab" href="#ch16"><span class="num">16</span>Pool Conversions</a>
+    <a class="tab" href="#ch17"><span class="num">17</span>Stroke Count</a>
+    <a class="tab" href="#ch18"><span class="num">18</span>Glossary</a>
+    <a class="tab" href="#ch19"><span class="num">19</span>Equipment</a>
+    <a class="tab" href="#ch20"><span class="num">20</span>Nutrition</a>
+    <a class="tab" href="#ch21"><span class="num">21</span>Injury Prevention</a>
+    <a class="tab" href="#ch22"><span class="num">22</span>Open Water</a>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Pool Deck Edition</p>
+          <h1>The Swimmer's<br><span class="accent">Yardage</span> Book</h1>
+          <p>A complete compendium of technique, training, race strategy, and quick-reference essentials — for freestyle, backstroke, breaststroke, and butterfly. Built to live in a swim bag, not a bookshelf.</p>
+          <div class="hero-meta">
+            <span><span class="dot"></span>22 Sections</span>
+            <span><span class="dot"></span>4 Parts</span>
+            <span><span class="dot"></span>Starts → Open Water</span>
+          </div>
+        </div>
+        <div class="clock-wrap" aria-hidden="true">
+          <div class="clock-face" id="clockFace">
+            <div class="hand hand-sec"></div>
+            <div class="clock-pivot"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+
+        <div class="intro-block">
+          <p><strong>How to use this book.</strong> Part I covers the four competitive strokes plus starts, turns, and underwaters — the technique layer. If you're fixing something specific in your stroke, start here and use the Fault → Fix tables for a fast diagnosis.</p>
+          <p>Part II is the training engine — energy systems explained in plain terms, a full library of sets organized by purpose, complete sample workouts by level, dryland and strength work, and how a season is structured over time.</p>
+          <p>Part III covers race strategy, pacing, and the mental side of competing. Part IV is the part that earns the name "yardage book" — conversions, stroke count benchmarks, a glossary, an equipment guide, and quick essentials on nutrition, injury prevention, and open water swimming.</p>
+          <p><strong>A note on the numbers in this book:</strong> paces, splits, set distances, and benchmarks throughout are reasonable, widely-used starting points — not absolutes. Use this as a framework to build your own training and racing approach around, and adjust as you learn what works for you.</p>
+        </div>
+
+        <div class="part-divider">
+          <div class="rope"></div>
+          <div class="part-label">Part I</div>
+          <h2>The Four Strokes &amp; The Walls</h2>
+        </div>
+        <p>Technique is the foundation everything else sits on. A swimmer with clean mechanics and mediocre fitness will beat a fit swimmer with broken mechanics every time past the first 25. This part breaks every stroke into its phases, lists the faults that actually show up on deck, and gives you drills that fix them — not drills for their own sake.</p>
+
+        <section class="chapter" id="ch1">
+          <div class="chapter-head">
+            <span class="chapter-num">01</span>
+            <h2 class="chapter-title">Freestyle (Front Crawl)</h2>
+          </div>
+          <p>Freestyle is the stroke you'll swim the most — warm-up, cool-down, the vast majority of training yardage, and most open-water and triathlon racing. Small technical leaks here cost more over a season than in any other stroke simply because of volume.</p>
+
+          <h3 class="sub"><span class="sub-num">1.1</span>Body Position</h3>
+          <ul class="term-list">
+            <li><strong>Head:</strong> neutral spine — eyes look down and slightly forward, not straight down at the bottom and not forward at the wall. Lifting the head sinks the hips and turns swimming into a constant fight against drag.</li>
+            <li><strong>Hips:</strong> should ride at or near the surface. If your legs are sinking, the fix is almost never "kick harder" — it's fixing head position, core engagement, or timing.</li>
+            <li><strong>Spine:</strong> long and stable. Think of a line running from the crown of your head through your tailbone; rotation happens around that line, not in addition to bending it.</li>
+            <li><strong>Rotation:</strong> the body rolls on its long axis, roughly 30–45° each way for distance freestyle, up to 60°+ for sprinters with a flatter underwater pull. Rotation comes from the core and hips, not from twisting the shoulders independently.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">1.2</span>The Pull — Catch, Pull, Push, Recovery</h3>
+          <p>Think of the pull as four phases, even though it's one continuous motion:</p>
+          <ul class="term-list">
+            <li><strong>Entry & extend:</strong> hand enters fingertips-first between the shoulder line and the centerline, slightly in front of the head. Avoid crossing the centerline (causes a "snaking" track) and avoid slamming the hand down flat (kills forward momentum and adds drag).</li>
+            <li><strong>The catch:</strong> the single most coached, most misunderstood part of freestyle. As the hand finishes extending, the elbow bends and rises slightly so the forearm and hand face backward — the "Early Vertical Forearm" (EVF). You are not pulling yet; you are setting up a paddle to push against. A dropped elbow here is the #1 power leak in adult freestyle.</li>
+            <li><strong>The pull/push:</strong> once the catch is set, the hand and forearm move water backward in an S-shaped or slightly curved path past the body, accelerating through the stroke — slow at the front, fastest as the hand passes the hip. Elite sprinters pull straighter and faster; distance swimmers often use a touch more S-curve for efficiency.</li>
+            <li><strong>Exit & recovery:</strong> the hand exits near the hip, thumb brushing the thigh, and recovers over the water with a relaxed, high-elbow swing — not a stiff straight-arm windmill, which wastes energy and disrupts rotation timing.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">1.3</span>Kick</h3>
+          <ul class="term-list">
+            <li><strong>6-beat kick:</strong> six kicks per full arm cycle (three per arm). Standard for sprint and mid-distance freestyle; provides propulsion and balances rotation.</li>
+            <li><strong>2-beat kick:</strong> two kicks per cycle, timed with the hip rotation rather than for direct propulsion. Common in distance and open-water freestyle and triathlon to save leg energy for the rest of the race.</li>
+            <li><strong>Kick mechanics:</strong> kick from the hip, not the knee. Ankles stay loose and slightly pointed; a stiff or flexed ankle acts like a brake. Kick amplitude stays inside the body's "shadow" in the water — big, deep kicks add drag without adding speed.</li>
+          </ul>
+          <div class="fault-callout">
+            <span class="label">Common Fault</span>
+            Kicking from the knee ("bicycle kick") creates drag and burns enormous energy for almost no propulsion. Fix with fins and a focus on a quiet, narrow kick from the hip.
+          </div>
+
+          <h3 class="sub"><span class="sub-num">1.4</span>Breathing</h3>
+          <ul class="term-list">
+            <li><strong>Mechanics:</strong> rotate the head with the body rotation rather than lifting it; one goggle stays in the water. Exhale continuously underwater so the inhale on rotation is fast and doesn't disrupt timing.</li>
+            <li><strong>Bilateral breathing:</strong> breathing every 3 strokes (alternating sides) builds even stroke mechanics on both sides and is useful in open water for sighting. Trade-off: less oxygen per minute than breathing every stroke.</li>
+            <li><strong>Unilateral / every-stroke breathing:</strong> standard for sprinting and most competitive racing where oxygen demand is high and the race is short enough that asymmetry doesn't matter much.</li>
+          </ul>
+          <div class="fault-callout">
+            <span class="label">Common Fault</span>
+            Lifting the head to breathe instead of rotating — drops the hips, adds drag, and is the most common reason adult swimmers feel "tired" in freestyle. Film yourself from the side if you suspect this.
+          </div>
+
+          <h3 class="sub"><span class="sub-num">1.5</span>Freestyle Drills</h3>
+          <ul class="term-list">
+            <li><strong>Catch-up drill:</strong> one hand stays extended in front until the other hand "catches up" and touches it before starting its own stroke. Isolates timing and extension.</li>
+            <li><strong>Fist drill:</strong> swim with closed fists. Forces you to feel the forearm as the primary pulling surface instead of relying on the hand/fingers.</li>
+            <li><strong>6-1-6 drill:</strong> six kicks on your side, one stroke to switch sides, six kicks, repeat. Builds body rotation and balance.</li>
+            <li><strong>Zipper drill:</strong> thumb drags up the side of the body during recovery to force a high-elbow, relaxed recovery instead of a wide windmill.</li>
+            <li><strong>Single-arm freestyle:</strong> swim with one arm only, the other extended forward or at your side; isolates catch and pull mechanics on each side independently.</li>
+            <li><strong>Tarzan drill (head-up freestyle):</strong> swim with head up, watching forward, used sparingly to build core/back strength for sighting — not a default technique to adopt full-time.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">1.6</span>Freestyle Fault → Fix Quick Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Legs feel like they're dragging/sinking</td><td>Head too high, or no rotation</td><td>Lower head position, drill body rotation, check kick amplitude</td></tr>
+                <tr><td>Shoulder soreness after sets</td><td>Crossing centerline on entry, or thumb-first entry</td><td>Entry drill with hand wider, fingertips-first entry</td></tr>
+                <tr><td>Feel "stroke rate" is fast but not fast in the water</td><td>Dropped elbow / no catch</td><td>Sculling drills, fist drill, EVF cue work</td></tr>
+                <tr><td>Zig-zag / snaking path down the lane</td><td>Crossover at entry or asymmetric pull</td><td>Catch-up drill, video check from above</td></tr>
+                <tr><td>Out of breath constantly</td><td>Holding breath underwater, lifting head to breathe</td><td>Bubble/exhale drills, rotate-don't-lift cue</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch2">
+          <div class="chapter-head">
+            <span class="chapter-num">02</span>
+            <h2 class="chapter-title">Backstroke</h2>
+          </div>
+          <p>Backstroke is freestyle's mirror image in many ways, with the added challenge of swimming blind — you can't see the wall, the lane, or your stroke. Body position and a consistent stroke count matter even more here.</p>
+
+          <h3 class="sub"><span class="sub-num">2.1</span>Body Position</h3>
+          <ul class="term-list">
+            <li><strong>Head:</strong> still, neutral, ears in the water, eyes looking straight up. A still head is your stability anchor — everything else rotates around it.</li>
+            <li><strong>Hips:</strong> near the surface; a sagging hip line is backstroke's equivalent of freestyle's "sinking legs" and is almost always a core/kick issue.</li>
+            <li><strong>Rotation:</strong> same long-axis rotation as freestyle, roughly 30–45°, driven by the hips and core.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">2.2</span>The Pull</h3>
+          <ul class="term-list">
+            <li><strong>Entry:</strong> pinky-finger-first (or flat hand, depending on coaching school), directly in line with the shoulder, not crossing the centerline and not too wide.</li>
+            <li><strong>Catch:</strong> similar EVF concept to freestyle — the hand and forearm set an early bent-elbow position to press water toward the feet rather than pulling with a straight, locked arm.</li>
+            <li><strong>Pull path:</strong> a bent-arm pull that curves slightly, finishing with a push of the hand down near the hip/thigh, with acceleration through the finish.</li>
+            <li><strong>Recovery:</strong> straight arm, thumb leads out of the water, rotates to pinky-first entry at the top — a continuous windmill timed opposite the other arm so one arm is always pulling.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">2.3</span>Kick & Breathing</h3>
+          <ul class="term-list">
+            <li><strong>Kick:</strong> 6-beat flutter kick from the hips, same mechanics as freestyle but on the back; toes should break the surface slightly without splashing wildly.</li>
+            <li><strong>Breathing:</strong> no rotation constraint since the face is already clear of the water — most swimmers settle into a rhythm of inhaling on one arm's recovery and exhaling on the other's.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">2.4</span>Backstroke Drills</h3>
+          <ul class="term-list">
+            <li><strong>Single-arm backstroke:</strong> one arm pulls while the other stays at the side; isolates catch and finish on each side.</li>
+            <li><strong>Double-arm backstroke:</strong> both arms pull and recover simultaneously — exaggerates body undulation and timing of the catch.</li>
+            <li><strong>6-kick-switch:</strong> six kicks per side then switch, builds rotation and a stable head.</li>
+            <li><strong>Backstroke with a fist or paddle:</strong> same purpose as the freestyle fist drill — builds forearm awareness in the catch.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">2.5</span>Backstroke Fault → Fix</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Swimming crooked / hitting lane lines</td><td>Head not still, looking around</td><td>Fix a spot on the ceiling, still-head drills</td></tr>
+                <tr><td>Hips sagging, feels slow</td><td>Weak core engagement, kick too soft</td><td>Kick sets on back with a board on the chest, core dryland work</td></tr>
+                <tr><td>Shoulder discomfort</td><td>Thumb-first entry crossing centerline, or overreaching</td><td>Pinky-first entry cue, narrow the entry width</td></tr>
+                <tr><td>Losing count of strokes to the wall</td><td>No consistent backstroke flags awareness</td><td>Count strokes from the flags every single repeat in practice</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch3">
+          <div class="chapter-head">
+            <span class="chapter-num">03</span>
+            <h2 class="chapter-title">Breaststroke</h2>
+          </div>
+          <p>Breaststroke is the only stroke where timing, not raw power, is the dominant variable. A swimmer with poor timing will out-tire a swimmer with great timing and half the effort. The cycle is: pull then breathe then kick then glide, in that order, with a brief moment of full streamline at the end of each cycle.</p>
+
+          <h3 class="sub"><span class="sub-num">3.1</span>The Timing Cycle</h3>
+          <ul class="term-list">
+            <li><strong>Glide:</strong> the stroke begins and ends here — arms forward, legs together and streamlined, body as long and flat as possible. This is the "free speed" part of the stroke that beginners rush through.</li>
+            <li><strong>Pull (outsweep, catch, insweep):</strong> hands sweep outward to just past shoulder-width, catch the water, then sweep inward and slightly down in front of the chest — never pulling past the chest/shoulder line the way freestyle does.</li>
+            <li><strong>Breath:</strong> as the insweep happens, the body and head rise naturally with the pull (not by lifting the chin independently) and a quick breath is taken.</li>
+            <li><strong>Recovery & kick:</strong> hands shoot forward (streamlined, not wide) as the heels draw up toward the glutes, then the whip kick fires — feet flip outward, sweep around and back together, finishing with the legs squeezing fully straight.</li>
+            <li><strong>Glide:</strong> back to full extension and a brief pause before the next stroke.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">3.2</span>The Kick (Whip Kick)</h3>
+          <ul class="term-list">
+            <li><strong>Heel recovery:</strong> heels draw up toward the glutes with knees roughly hip-width — not too wide (slows the kick) and not too narrow (loses power).</li>
+            <li><strong>The whip:</strong> feet flip outward (dorsiflexed, toes pointed out) and sweep in a circular path back and together. The propulsive phase is the inward/backward sweep of the feet and lower legs against the water.</li>
+            <li><strong>Finish:</strong> legs snap fully together and streamline — this final snap is where a large share of the propulsion comes from, and it's the part beginners cut short.</li>
+          </ul>
+          <div class="fault-callout">
+            <span class="label">Common Fault</span>
+            The "screw kick" — one leg kicking asymmetrically, usually from a knee or hip mobility limitation, which adds drag and can contribute to knee strain over time.
+          </div>
+
+          <h3 class="sub"><span class="sub-num">3.3</span>Breaststroke Drills</h3>
+          <ul class="term-list">
+            <li><strong>Kick on back with arms at sides:</strong> isolates whip-kick mechanics without the pull and breathing complicating timing.</li>
+            <li><strong>Pull with a buoy, no kick:</strong> isolates the pull and breath timing.</li>
+            <li><strong>2 kicks, 1 pull:</strong> exaggerates the kick to build leg propulsion and timing awareness.</li>
+            <li><strong>Stroke count drill:</strong> count strokes per length and try to reduce the count while holding the same pace — forces a longer, more efficient glide.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">3.4</span>Breaststroke Fault → Fix</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Stroke feels rushed/choppy</td><td>Skipping the glide</td><td>Add a 1-count pause in streamline every stroke during drill work</td></tr>
+                <tr><td>Knee pain</td><td>Asymmetric or overly wide whip kick</td><td>Kick drills on back with symmetric, narrower knee position; consider a mobility/medical check if persistent</td></tr>
+                <tr><td>Head bobbing high out of the water</td><td>Lifting chin instead of letting the pull bring the body up</td><td>Cue: "eyes forward, not up" on the breath</td></tr>
+                <tr><td>Feels exhausting fast</td><td>Pulling too far back, or kicking too wide</td><td>Shorten the pull, narrow the kick recovery</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch4">
+          <div class="chapter-head">
+            <span class="chapter-num">04</span>
+            <h2 class="chapter-title">Butterfly</h2>
+          </div>
+          <p>Butterfly looks like an arms-and-shoulders stroke from the deck; it's actually a core and hip stroke. The whole body undulates in a wave from chest to hips to feet, and the arms are almost along for the ride if the undulation is right.</p>
+
+          <h3 class="sub"><span class="sub-num">4.1</span>Body Undulation</h3>
+          <ul class="term-list">
+            <li><strong>The wave:</strong> the undulation starts at the chest pressing down, travels through the hips, and finishes as a whip through the legs into the second kick. Think "press the chest, not the head."</li>
+            <li><strong>Two kicks per arm cycle:</strong> kick 1 happens as the hands enter the water, kick 2 (usually the bigger, more propulsive one) happens as the hands exit near the hips.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">4.2</span>The Pull</h3>
+          <ul class="term-list">
+            <li><strong>Entry:</strong> hands enter shoulder-width or slightly narrower, fingertips first, with a brief moment of extension — not a long glide like breaststroke; fly keeps moving.</li>
+            <li><strong>Catch & pull:</strong> an early bent-elbow catch similar to freestyle, hands sweep out then in (a keyhole or hourglass shape) under the chest, then push back and out near the hips.</li>
+            <li><strong>Recovery:</strong> both arms recover together over the water, low and relaxed — not a tall, stiff recovery, which wastes energy — re-entering as the second kick fires.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">4.3</span>Breathing</h3>
+          <ul class="term-list">
+            <li><strong>Timing:</strong> head lifts just enough to clear the mouth right as the pull finishes/hands push past the hips — not before. Breathing too early flattens the undulation and stalls the stroke.</li>
+            <li><strong>Breathe every stroke vs every other:</strong> sprinters often breathe every other stroke (or less) to keep the head down and reduce drag; distance-fly swimmers usually breathe every stroke to manage oxygen demand.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">4.4</span>Butterfly Drills</h3>
+          <ul class="term-list">
+            <li><strong>Single-arm fly:</strong> one arm pulls while the other stays extended forward (or trails at the side); builds the undulation/timing without the coordination demand of both arms.</li>
+            <li><strong>Fly kick on the side:</strong> with one arm extended and the other at the side, body rotated to the side — isolates the undulation and kick without the breathing/pull complexity.</li>
+            <li><strong>3-1 (or 2-1) drill:</strong> three normal kicks then one full stroke, repeating — builds undulation rhythm before adding the full stroke.</li>
+            <li><strong>Fists fly:</strong> same purpose as the freestyle fist drill — builds forearm catch awareness.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">4.5</span>Butterfly Fault → Fix</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Stroke collapses after a few cycles</td><td>No hip-driven undulation — using arms/shoulders only</td><td>Kick-on-side drills, "press the chest" cue</td></tr>
+                <tr><td>Head/shoulders pop way out of the water</td><td>Breathing too early or too high</td><td>Cue: chin skims the surface, breathe late in the pull</td></tr>
+                <tr><td>Feels like "climbing a ladder," exhausting fast</td><td>Tall, stiff arm recovery</td><td>Low, relaxed recovery drill, single-arm fly</td></tr>
+                <tr><td>Legs feel disconnected from the stroke</td><td>Missing the 2nd kick timing on hand exit</td><td>3-1 drill, isolated kick-on-back fly kick sets</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch5">
+          <div class="chapter-head">
+            <span class="chapter-num">05</span>
+            <h2 class="chapter-title">Starts</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">5.1</span>Forward Dive Start (Track Start)</h3>
+          <ul class="term-list">
+            <li><strong>Setup:</strong> one foot forward at the front of the block, one foot back (track start) or both feet at the front edge (grab start). Hands grip the front of the block or behind the feet, depending on style.</li>
+            <li><strong>The "take your mark" position:</strong> hips up, weight shifted forward over the front foot, shoulders ahead of the hands — coiled, not crouched low and passive.</li>
+            <li><strong>The pull/drive:</strong> on the signal, pull the body forward and down off the block explosively, driving with the back leg, arms swinging forward and up into a streamline.</li>
+            <li><strong>Flight & entry:</strong> body enters at a shallow, controlled angle — too steep wastes depth and time getting back to the surface, too flat slaps and loses speed. Hands enter first, body follows through the same "hole" in the water.</li>
+            <li><strong>Underwater phase:</strong> see Section 7 — this is where races are often won or lost in the first 15m.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">5.2</span>Backstroke Start</h3>
+          <ul class="term-list">
+            <li><strong>Setup:</strong> hands grip the gutter or handles, feet planted on the wall below the surface, body pulled into a tight, low position.</li>
+            <li><strong>The drive:</strong> on the signal, pull with the arms and explosively extend the legs, throwing the head back and arms into a streamline arc over the water.</li>
+            <li><strong>Entry:</strong> the goal is a shallow, fast entry with minimal air time wasted on excessive height — think "long and low," not "high and showy."</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">5.3</span>Relay Starts & Exchanges</h3>
+          <ul class="term-list">
+            <li><strong>Rolling/flying start:</strong> the incoming swimmer's hand touch triggers the next swimmer's start — the goal is to leave the block at the exact moment (or a hair before) the incoming touch registers, without a false start.</li>
+            <li><strong>Timing practice:</strong> relay exchanges are won and lost in practice, not on race day. Teams should drill exchanges repeatedly with a real touchpad/judge until the timing is automatic.</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch6">
+          <div class="chapter-head">
+            <span class="chapter-num">06</span>
+            <h2 class="chapter-title">Turns</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">6.1</span>Freestyle & Backstroke Flip (Tumble) Turn</h3>
+          <ul class="term-list">
+            <li><strong>Approach:</strong> no breath on the last stroke into the wall keeps the body flat and fast; judge distance from the wall using a known stroke count (see Part IV) rather than looking up constantly.</li>
+            <li><strong>The tuck:</strong> tuck the chin and roll forward into a somersault, driven by the last arm pull (freestyle) or a final pull/kick (backstroke — swimmers may rotate onto the front just before the flip).</li>
+            <li><strong>Feet plant:</strong> feet land on the wall roughly hip-width apart, knees bent to about 90°, ready to push.</li>
+            <li><strong>Push-off:</strong> explosive leg drive off the wall into a tight streamline, rotating onto the front (freestyle) or staying on the back (backstroke) as the body leaves the wall.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">6.2</span>Breaststroke & Butterfly Open Turn</h3>
+          <ul class="term-list">
+            <li><strong>Touch:</strong> both hands touch the wall simultaneously, at or near the same height (required by rule in both strokes).</li>
+            <li><strong>The turn:</strong> one hand releases, the body rotates quickly on its side, the other hand and the legs pull/tuck toward the wall.</li>
+            <li><strong>Push-off:</strong> feet plant and drive off on the side or back, rotating to the front during the underwater pullout (breaststroke) or streamline (fly).</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">6.3</span>IM Transition Turns</h3>
+          <p>Individual Medley turns (fly to back, back to breast, breast to free) follow special rules — for example, the fly-to-back transition requires touching with both hands before rotating onto the back, and the back-to-breast transition requires the swimmer to be on their back until the hands touch the wall on the breast turn. These are the most penalized turns at meets for technical disqualifications, so they're worth deliberate, rule-aware practice, not just speed work.</p>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch7">
+          <div class="chapter-head">
+            <span class="chapter-num">07</span>
+            <h2 class="chapter-title">Underwaters: Streamline, Kick, and Breakout</h2>
+          </div>
+          <p>The underwater distance allowed off every wall in freestyle and backstroke under most competition rules is the fastest part of any race, and the most neglected part of most swimmers' training.</p>
+
+          <h3 class="sub"><span class="sub-num">7.1</span>Streamline Position</h3>
+          <ul class="term-list">
+            <li><strong>Arms:</strong> fully extended overhead, one hand stacked on top of the other — flat palms, squeezed biceps against the ears for most coaches.</li>
+            <li><strong>Body:</strong> tight from fingertips to toes — core braced, glutes squeezed, legs together. Any looseness here is drag.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">7.2</span>Underwater Dolphin Kick</h3>
+          <ul class="term-list">
+            <li><strong>Origin:</strong> the kick should come from the core and hips undulating, not just the legs flapping — the same wave mechanic as butterfly, just smaller and faster underwater.</li>
+            <li><strong>Depth:</strong> stay shallow enough to avoid extra resistance from depth, deep enough to ride in the smoother water below the surface turbulence — usually 12–18 inches below the surface for most swimmers.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">7.3</span>The Breakout</h3>
+          <ul class="term-list">
+            <li><strong>Timing:</strong> the first stroke should begin while the body still has underwater speed — breaking out too late wastes the advantage of the kick-out; breaking out too early sacrifices free speed.</li>
+            <li><strong>Mechanics:</strong> the first pull should be timed to bring the head to the surface with minimal disruption — practice this specifically; it's a distinct skill from both the underwater kick and the swimming stroke.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">7.4</span>Breaststroke Pullout</h3>
+          <p><strong>Legal sequence:</strong> off the wall in streamline, one pull all the way down to the hips (with hands together), then one optional dolphin kick at the discretion of the swimmer (where rules allow), followed by the whip kick, then the arms recover forward to begin normal stroking.</p>
+          <div class="fault-callout">
+            <span class="label">Common Fault</span>
+            Starting the recovery of the arms before the kick finishes, or surfacing on the pull instead of after the kick — both add drag and lose the "free speed" of a clean pullout.
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <div class="part-divider">
+          <div class="rope"></div>
+          <div class="part-label">Part II</div>
+          <h2>Training: Energy Systems, Sets & Workouts</h2>
+        </div>
+        <p>This is the bulk of the book on purpose. Most swimmers — even experienced ones — have a shaky grasp of why a set is built the way it's built. Understanding the energy system behind a set tells you exactly how hard to swim it, how much rest to take, and what it's actually supposed to accomplish.</p>
+
+        <section class="chapter" id="ch8">
+          <div class="chapter-head">
+            <span class="chapter-num">08</span>
+            <h2 class="chapter-title">Energy Systems 101</h2>
+          </div>
+          <p>Every set you'll ever swim is training one (or a blend) of these systems. Knowing which one you're targeting tells you the right pace, the right rest, and the right mindset.</p>
+
+          <h3 class="sub"><span class="sub-num">8.1</span>The Five Training Zones</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Zone</th><th>Common Name</th><th>Effort / RPE</th><th>Rest</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">1</td><td>Easy Aerobic / Recovery</td><td class="mono">2–4</td><td class="mono">:05–:10</td><td>Active recovery, technique, building aerobic base, warm-up/cool-down</td></tr>
+                <tr><td class="mono">2</td><td>Aerobic Endurance</td><td class="mono">5–6</td><td class="mono">:10–:20</td><td>Builds the aerobic engine — most of a distance swimmer's volume lives here</td></tr>
+                <tr><td class="mono">3</td><td>Threshold (CSS)</td><td class="mono">7–8</td><td class="mono">:15–:30</td><td>Raises the sustainable aerobic pace before lactate piles up; most race-relevant for 200–1500 events</td></tr>
+                <tr><td class="mono">4</td><td>VO2max / Aerobic Power</td><td class="mono">8–9</td><td class="mono">:30–:60+</td><td>Raises your aerobic ceiling; short, intense, broken up by real rest</td></tr>
+                <tr><td class="mono">5</td><td>Anaerobic / Sprint</td><td class="mono">9–10</td><td class="mono">1:00–3:00+</td><td>Pure speed and power, very short reps, race-pace and faster</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">8.2</span>Heart Rate & RPE</h3>
+          <ul class="term-list">
+            <li><strong>RPE (Rate of Perceived Effort):</strong> the simplest, most reliable tool for most swimmers — a 1–10 scale of how hard a rep felt. Coaches lean on this heavily because swim-specific heart rate zones vary a lot person to person.</li>
+            <li><strong>Heart rate:</strong> if you train with HR, expect swimming max HR to run roughly 10–13 bpm lower than running max HR for the same person, due to the horizontal body position and water pressure on the chest. Don't import a running HR zone chart directly.</li>
+            <li><strong>Critical Swim Speed (CSS):</strong> a practical threshold pace, calculated from a 400m/yd time trial and a 200m/yd time trial: <span style="font-family:var(--mono); background:var(--pool-deep); padding:2px 6px; border-radius:3px;">CSS pace per 100 = (T400 − T200) / 2</span>, expressed per 100. This pace anchors most threshold set targets in this book.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">8.3</span>Set Vocabulary</h3>
+          <ul class="term-list">
+            <li><strong>Interval / send-off:</strong> the total time allotted for one rep including both the swim and the rest, e.g. "10x100 on 1:30" means a new 100 starts every 1:30.</li>
+            <li><strong>Best average / hold:</strong> swim every rep at or faster than a stated target pace.</li>
+            <li><strong>Descend:</strong> each rep in the group gets faster than the last (e.g. descend 1–4 means rep 4 is the fastest).</li>
+            <li><strong>Build:</strong> within a single rep, get faster as the rep goes on.</li>
+            <li><strong>Negative split:</strong> swim the second half of a rep (or race) faster than the first half.</li>
+            <li><strong>Broken swim:</strong> a longer distance swum with brief (usually :05–:10) rest at fixed intervals, used to swim faster than you could unbroken while still rehearsing race pace and turns.</li>
+            <li><strong>Pull / Kick / Drill:</strong> pull = arms only, usually with a pull buoy; kick = legs only, usually with a kickboard or in streamline with fins; drill = technique-focused swimming, often slower, isolating one part of the stroke.</li>
+            <li><strong>IM order:</strong> the fixed order for individual medley swimming and sets — butterfly, backstroke, breaststroke, freestyle.</li>
+            <li><strong>Best effort / all-out:</strong> race effort or faster, full recovery between reps.</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch9">
+          <div class="chapter-head">
+            <span class="chapter-num">09</span>
+            <h2 class="chapter-title">The Set Library</h2>
+          </div>
+          <p>A bank of sets organized by purpose. Mix and match into full practices using the workout templates in Section 10, or drop individual sets into your own practice plan. Distances given in yards/meters — adjust to your pool and ability; the structure and intent matter more than the exact numbers.</p>
+
+          <h3 class="sub"><span class="sub-num">9.1</span>Warm-Up Sets</h3>
+          <ul class="plain-list">
+            <li>400–800 easy free, mixing in 50s of choice stroke every 4th 50</li>
+            <li>200 free / 200 kick / 200 pull / 200 IM drill, easy, building gradually</li>
+            <li>8x50 as 25 drill / 25 swim, easy, on a generous interval</li>
+            <li>300 free easy + 4x50 build (each one a bit faster) + 4x25 fast off a dive or push, as a pre-set activation before the main set</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.2</span>Aerobic / Endurance Sets <span style="font-weight:400; color:var(--slate); font-size:14px;">(Zone 2)</span></h3>
+          <ul class="plain-list">
+            <li>1x1000–1650 straight swim, steady aerobic effort, even pace throughout</li>
+            <li>10–20x100 free on a moderate interval (enough rest for :10–:15 only), holding a consistent pace within 2–3 seconds of each other</li>
+            <li>3–5x400 free on a steady interval, holding even splits</li>
+            <li>8x200 IM order (2 fly/back/breast/free or rotate) at aerobic effort, focus on technique under fatigue</li>
+            <li>Broken 1000s/1650s: e.g. 1650 broken every 200 with :10 rest, at a pace 3–5 sec/100 faster than straight swim pace</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.3</span>Threshold Sets <span style="font-weight:400; color:var(--slate); font-size:14px;">(Zone 3, CSS-based)</span></h3>
+          <ul class="plain-list">
+            <li>10x100 at CSS pace ± 1 sec, on an interval that gives only :10–:15 rest</li>
+            <li>5x200 @ CSS pace, descend 1–5</li>
+            <li>4x(4x50 @ CSS−2sec on :10 rest / 100 easy) — broken threshold work with a built-in recovery 100 between rounds</li>
+            <li>3x300 @ CSS pace on a tight interval, holding pace each round</li>
+            <li>20x50 @ CSS pace on :05 rest (very tight) — a brutal, classic threshold holder set</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.4</span>VO2max / Aerobic Power Sets <span style="font-weight:400; color:var(--slate); font-size:14px;">(Zone 4)</span></h3>
+          <ul class="plain-list">
+            <li>8–12x100 @ best-average hard effort (roughly 5K-to-1500 race pace) on a long-ish interval (:30–:45 rest)</li>
+            <li>6x150 hard with 1:00 rest, holding pace within 2 seconds per rep</li>
+            <li>16x50 hard / easy 50 recovery in between (a classic "broken mile" style VO2 builder)</li>
+            <li>5x(200 hard + 200 easy) — hard reps at 800/1500 race effort, easy reps for active recovery, not full rest</li>
+            <li>3 rounds of 4x100 hard on 1:30, with 3:00 between rounds</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.5</span>Anaerobic / Sprint Sets <span style="font-weight:400; color:var(--slate); font-size:14px;">(Zone 5)</span></h3>
+          <ul class="plain-list">
+            <li>8–16x25 all-out off the blocks or a push, full recovery (1:00–2:00) between reps — quality over quantity</li>
+            <li>10x50 best effort, full recovery, focus on maintaining stroke rate and technique at max speed</li>
+            <li>4x(4x25 max effort on 1:00 / 100 easy) — short bursts of true sprint speed with full recovery built in</li>
+            <li>Start + 15m underwater + breakout practice x8–10, full recovery, focused entirely on the first 15m of a race</li>
+            <li>Resisted sprints (parachute, stretch cords, or drag suit) 8x25 max effort, full recovery — builds power specific to sprint starts and finishes</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.6</span>Kick Sets</h3>
+          <ul class="plain-list">
+            <li>8x50 kick on a moderate interval, choice of board or streamline-with-fins, steady aerobic effort</li>
+            <li>10x25 kick max effort off the wall (no board, streamline), full recovery — builds kick power and underwater speed</li>
+            <li>4x100 kick descend 1–4, board or streamline, at threshold-to-hard effort</li>
+            <li>Vertical kicking: 4x:30–1:00 eggbeater or flutter kick, hands out of the water, for pure leg conditioning</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.7</span>Pull Sets</h3>
+          <ul class="plain-list">
+            <li>6–10x100 pull (buoy + paddles optional) at steady aerobic-to-threshold effort, focus on catch and pull mechanics without the kick to compensate</li>
+            <li>4x200 pull, descend, paddles optional, on a moderate interval</li>
+            <li>Pull with a band around the ankles (no kick at all) to isolate the upper-body pull completely — humbling and very effective for catch awareness</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.8</span>IM & Stroke-Specific Sets</h3>
+          <ul class="plain-list">
+            <li>8x100 IM (25 of each stroke) on a moderate interval, steady effort</li>
+            <li>4 rounds of 100 fly / 100 back / 100 breast / 100 free, each round at increasing effort</li>
+            <li>Choice of weak stroke: 10x50 on a CSS-pace-equivalent interval for that stroke specifically — most swimmers should be spending dedicated time on their weakest of the four strokes, not just freestyle</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">9.9</span>Cool-Down Sets</h3>
+          <ul class="plain-list">
+            <li>200–400 easy choice, mixing strokes, very low effort, full exhale breathing focus</li>
+            <li>8x25 easy alternating swim/kick/drill, easy, to flush the legs and arms</li>
+            <li>100 easy backstroke + 100 easy breaststroke as a simple stroke-variety cool-down</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch10">
+          <div class="chapter-head">
+            <span class="chapter-num">10</span>
+            <h2 class="chapter-title">Full Sample Workouts by Level</h2>
+          </div>
+          <p>Complete practices built from the set library above, organized by who they're for. Total yardage/meterage is noted at the top of each.</p>
+
+          <h3 class="sub"><span class="sub-num">10.1</span>Beginner / Fitness Swimmer</h3>
+          <div class="workout-card">
+            <h4>~1,500–2,000 yd/m</h4>
+            <dl>
+              <dt>Warm-up (400)</dt><dd>200 easy free, 200 easy choice (mix in kick/pull if comfortable)</dd>
+              <dt>Drill set (400)</dt><dd>8x50 as 25 drill (catch-up or fist drill) / 25 easy swim, on a relaxed interval</dd>
+              <dt>Main set (600)</dt><dd>6x100 free, steady moderate effort, on a generous interval that allows full recovery — focus entirely on holding good form, not speed</dd>
+              <dt>Kick (200)</dt><dd>4x50 easy kick with a board, focus on a quiet, narrow kick</dd>
+              <dt>Cool-down (200)</dt><dd>200 easy choice, mixing strokes if comfortable</dd>
+            </dl>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">10.2</span>Intermediate / Masters Swimmer</h3>
+          <div class="workout-card">
+            <h4>~3,000–3,500 yd/m</h4>
+            <dl>
+              <dt>Warm-up (500)</dt><dd>300 easy free + 4x50 build</dd>
+              <dt>Pre-set (400)</dt><dd>8x50 drill/swim by 25s on a moderate interval</dd>
+              <dt>Main set 1 — threshold (1,000)</dt><dd>10x100 @ CSS pace on an interval giving ~:10–:15 rest</dd>
+              <dt>Main set 2 — speed (400)</dt><dd>8x50 best effort on 1:00, full-ish recovery</dd>
+              <dt>Kick/pull (400)</dt><dd>4x100 alternating pull/kick by 50</dd>
+              <dt>Cool-down (300)</dt><dd>300 easy choice</dd>
+            </dl>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">10.3</span>Competitive / Club Swimmer</h3>
+          <div class="workout-card">
+            <h4>~5,000–6,500 yd/m</h4>
+            <dl>
+              <dt>Warm-up (800)</dt><dd>400 easy free + 200 IM drill + 4x50 build</dd>
+              <dt>Pre-set / activation (400)</dt><dd>8x50 as 25 fast / 25 easy, on a tight interval</dd>
+              <dt>Main set 1 — aerobic/threshold (2,000)</dt><dd>1x800 steady aerobic + 8x100 @ CSS pace on a tight interval</dd>
+              <dt>Main set 2 — VO2/speed (1,200)</dt><dd>6x150 hard on 1:00 rest between reps, full recovery between groups</dd>
+              <dt>Race-pace/underwater work (600)</dt><dd>8x25 start + breakout practice, full recovery</dd>
+              <dt>Kick (600)</dt><dd>6x100 kick descend, choice of equipment</dd>
+              <dt>Cool-down (300)</dt><dd>300 easy choice</dd>
+            </dl>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">10.4</span>Triathlon-Focused Swimmer</h3>
+          <div class="workout-card">
+            <h4>~2,500–3,500 yd/m, open-water emphasis</h4>
+            <dl>
+              <dt>Warm-up (500)</dt><dd>300 easy free with bilateral breathing + 4x50 build, focus on a relaxed 2-beat kick</dd>
+              <dt>Sighting drill set (300)</dt><dd>6x50 free, lifting head to sight forward every 6th stroke, without breaking rhythm</dd>
+              <dt>Main set — race simulation (1,200)</dt><dd>4x300 at goal race pace, on a tight interval, practicing steady effort and bilateral breathing under fatigue</dd>
+              <dt>Drafting/pack swimming practice if in a group (400)</dt><dd>swim in a tight pack formation, practicing sighting and contact tolerance</dd>
+              <dt>Open-water-style finish (300)</dt><dd>3x100 hard, simulating a fast finish into a "beach" or wall</dd>
+              <dt>Cool-down (300)</dt><dd>300 easy choice</dd>
+            </dl>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch11">
+          <div class="chapter-head">
+            <span class="chapter-num">11</span>
+            <h2 class="chapter-title">Dryland & Strength Training</h2>
+          </div>
+          <p>Swimming-specific strength work isn't about building a bodybuilder physique — it's about shoulder stability and injury resilience, core power transfer, and explosive strength for starts and turns.</p>
+
+          <h3 class="sub"><span class="sub-num">11.1</span>Core & Rotational Strength</h3>
+          <ul class="plain-list">
+            <li>Planks and side planks (builds the trunk stability that holds body position in the water)</li>
+            <li>Russian twists / medicine ball rotational throws (rotational power transfer for freestyle/backstroke roll and fly/breast undulation)</li>
+            <li>Dead bugs and bird dogs (core control without spinal strain, good for swimmers managing low back sensitivity)</li>
+            <li>Hollow body holds (the dryland equivalent of a tight streamline position — directly transfers to push-offs)</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">11.2</span>Shoulder Stability & Injury Prevention</h3>
+          <ul class="plain-list">
+            <li>Band external/internal rotation work (rotator cuff strength — the single highest-yield injury-prevention exercise for swimmers)</li>
+            <li>Scapular retraction/protraction drills (Y-T-W-L raises with light weight) for scapular stability through the recovery phase of all four strokes</li>
+            <li>Face pulls (posterior deltoid and upper back strength to counterbalance the heavily-worked internal rotators)</li>
+            <li>Thoracic spine mobility work (foam rolling, open-book stretches) — limited thoracic rotation is a common, underrated cause of shoulder strain in freestyle and backstroke</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">11.3</span>General Strength</h3>
+          <ul class="plain-list">
+            <li>Pull-ups and lat pulldowns (general pulling strength that transfers to the pull phase of all strokes)</li>
+            <li>Squats and lunges (leg power for starts, turns, and underwater kicking)</li>
+            <li>Box jumps or broad jumps (explosive power for starts)</li>
+            <li>Deadlifts (posterior chain strength, supports the whip kick and overall power)</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">11.4</span>A Simple Weekly Dryland Template</h3>
+          <div class="table-wrap">
+            <table class="week-table">
+              <thead><tr><th>Frequency</th><th>Focus</th><th>Sample Content</th></tr></thead>
+              <tbody>
+                <tr><td>2x/week</td><td>Shoulder stability + core</td><td>Band work, scapular drills, plank variations, 15–20 min</td></tr>
+                <tr><td>1–2x/week</td><td>General strength</td><td>Squats, pulls, hinge pattern, push pattern, 30–45 min</td></tr>
+                <tr><td>1x/week (in-season, pre-race)</td><td>Power/explosiveness</td><td>Box jumps, med ball throws, short and snappy, 15–20 min</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch12">
+          <div class="chapter-head">
+            <span class="chapter-num">12</span>
+            <h2 class="chapter-title">Periodization & Season Planning</h2>
+          </div>
+          <p>How training is structured across a season so peak fitness and peak racing line up — instead of being in great shape three weeks before the meet that matters.</p>
+
+          <h3 class="sub"><span class="sub-num">12.1</span>The Macrocycle</h3>
+          <ul class="term-list">
+            <li><strong>Base phase:</strong> highest volume, lowest intensity. Builds the aerobic engine everything else is built on top of. Typically the longest phase of a season.</li>
+            <li><strong>Build phase:</strong> volume plateaus or drops slightly, intensity rises — more threshold and VO2max work, race-pace sets become more frequent.</li>
+            <li><strong>Peak/Taper phase:</strong> volume drops significantly (often 40–60% of peak volume) while intensity stays sharp — short, fast, race-pace work. The goal is to arrive at the meet rested but not detrained.</li>
+            <li><strong>Recovery/Transition phase:</strong> after a key meet or at season's end — low volume, low structure, active recovery, often including cross-training, to let the body and mind reset before the next base phase.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">12.2</span>Tapering Basics</h3>
+          <ul class="term-list">
+            <li>Taper length scales with the training load that preceded it — sprinters and short-course swimmers often taper 1–2 weeks; distance/IM swimmers coming off heavy volume may taper 2–3 weeks.</li>
+            <li>Cut total yardage substantially but keep some race-pace and sprint work in every session — full rest with zero intensity leaves swimmers feeling flat and slow, not fast.</li>
+            <li>Sleep and nutrition matter more during taper than almost any other phase — the adaptation from months of training is finalized here.</li>
+            <li>Expect to feel sluggish in the first few days of a taper before feeling sharp — this is normal and not a sign the taper isn't working.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">12.3</span>A Simple Season Map <span style="font-weight:400; color:var(--slate); font-size:14px;">(Example, 20-Week Season)</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Weeks</th><th>Phase</th><th>Volume</th><th>Intensity Emphasis</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">1–8</td><td>Base</td><td>High</td><td>Zone 1–2, technique, aerobic volume</td></tr>
+                <tr><td class="mono">9–14</td><td>Build</td><td>High-Moderate</td><td>Zone 3 threshold, increasing Zone 4 VO2 work</td></tr>
+                <tr><td class="mono">15–17</td><td>Pre-Competition</td><td>Moderate</td><td>Zone 4–5, race-pace and speed work</td></tr>
+                <tr><td class="mono">18–19</td><td>Taper</td><td>Low</td><td>Zone 5 sharpening, short and fast</td></tr>
+                <tr><td class="mono">20</td><td>Competition / Recovery</td><td>Minimal</td><td>Race week, then active recovery</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <div class="part-divider">
+          <div class="rope"></div>
+          <div class="part-label">Part III</div>
+          <h2>Race Strategy &amp; The Mental Game</h2>
+        </div>
+        <p>Fitness and technique get you to the blocks ready. What happens between the gun and the wall is its own skill set — pacing, composure, and a plan you trust enough not to abandon at the 50m mark when it starts to hurt.</p>
+
+        <section class="chapter" id="ch13">
+          <div class="chapter-head">
+            <span class="chapter-num">13</span>
+            <h2 class="chapter-title">Race Strategy by Event/Distance</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">13.1</span>Sprints <span style="font-weight:400; color:var(--slate); font-size:14px;">(50–100)</span></h3>
+          <ul class="term-list">
+            <li><strong>Pacing model:</strong> go out hard and hold on. The 50 is close to all-out from the gun; the 100 is a controlled-but-near-max first half with a second half built on technique and underwater speed off the turn rather than trying to "speed up" further.</li>
+            <li><strong>Where it's won:</strong> the start and the underwaters. In a 50, the first 15m off the block can be a quarter of the race. In a 100, the turn and second 15m underwater often decide close finishes.</li>
+            <li><strong>Common mistake:</strong> breathing patterns that are too conservative (too much breathing) or too aggressive (not enough, leading to oxygen debt and a stroke that falls apart in the last 15m). Rehearse race-specific breathing patterns in practice, not for the first time on race day.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">13.2</span>Mid-Distance <span style="font-weight:400; color:var(--slate); font-size:14px;">(200–400)</span></h3>
+          <ul class="term-list">
+            <li><strong>Pacing model:</strong> even pace to a slightly negative split is the most reliable approach for most swimmers — going out too fast in a 200 is the single most common race-execution error at every level.</li>
+            <li><strong>Where it's won:</strong> the third quarter (e.g., the 100–150m mark of a 200) is where races are lost through pace mismanagement, and where mentally tough swimmers separate from the field.</li>
+            <li><strong>Common mistake:</strong> matching someone else's first-50 split instead of swimming your own race plan — let faster starters go if your plan calls for a more even effort distribution.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">13.3</span>Distance <span style="font-weight:400; color:var(--slate); font-size:14px;">(800–1650/1500)</span></h3>
+          <ul class="term-list">
+            <li><strong>Pacing model:</strong> even splits, built around a known per-100 pace from training (often derived from CSS, see Section 8.2). Negative-splitting the last 200–400 is a strong, repeatable strategy once the pacing skill is built.</li>
+            <li><strong>Where it's won:</strong> the middle third, where the race becomes a battle against boredom and self-doubt as much as fatigue. Counting laps accurately and trusting the pace plan matters as much as fitness.</li>
+            <li><strong>Common mistake:</strong> losing track of pace or lap count and drifting slower without noticing — use a consistent landmark (a clock check every 4th or 8th length) to stay honest.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">13.4</span>Individual Medley (IM)</h3>
+          <ul class="term-list">
+            <li><strong>Pacing model:</strong> strategy varies by IM length, but the general principle is: don't blow up the fly leg trying to bank time, since fatigue compounds across all four strokes in order. Many swimmers' IM races are won or lost on the breaststroke leg, where technique under fatigue matters most.</li>
+            <li><strong>Where it's won:</strong> the transitions between strokes (see Section 6.3) and pacing the weakest of your four strokes intelligently rather than just surviving it.</li>
+            <li><strong>Common mistake:</strong> treating each 50/100 as a separate sprint instead of one race with four phases — even effort distribution across strokes (adjusted for each stroke's relative speed) beats an all-out-then-fade pattern.</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch14">
+          <div class="chapter-head">
+            <span class="chapter-num">14</span>
+            <h2 class="chapter-title">Pacing</h2>
+          </div>
+          <p>Pacing is a trainable skill, not a talent. Swimmers who practice hitting specific splits in training are dramatically better at executing race plans than swimmers who only ever swim "by feel."</p>
+
+          <h3 class="sub"><span class="sub-num">14.1</span>How to Build a Race Pace Plan</h3>
+          <ul class="plain-list">
+            <li>Start from a recent best time or a credible goal time for the event</li>
+            <li>Divide it into splits per 50 (or 100 for longer events) based on the pacing model for that event/distance (Section 13)</li>
+            <li>Practice broken swims and race-pace sets specifically targeting those splits so the pace becomes a feel, not just a number on paper</li>
+            <li>Adjust in-season as fitness improves — a pace plan from week 4 of training shouldn't be the same one used at the taper meet</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">14.2</span>Negative Splitting</h3>
+          <p>Swimming the second half of a race faster than (or as fast as) the first half. It's a pacing strategy and a mental one — it means racing under control early, which is uncomfortable to practice (it feels like "holding back") but produces faster overall times for the large majority of swimmers compared to an even faster start.</p>
+
+          <h3 class="sub"><span class="sub-num">14.3</span>Quick-Reference Pace Chart</h3>
+          <p>100 pace to total time, even splits. Use this to estimate target times for common distances if you know your goal 100 pace, or to back into a 100 pace from a goal time. Built on perfectly even splitting; real races usually have slightly faster or slower splits at the start/finish.</p>
+          <div class="table-wrap numeric">
+            <table>
+              <thead><tr><th>100 Pace</th><th>200</th><th>400</th><th>500</th><th>1000</th><th>1650</th></tr></thead>
+              <tbody>
+                <tr><td>1:00</td><td>2:00</td><td>4:00</td><td>5:00</td><td>10:00</td><td>16:30</td></tr>
+                <tr><td>1:10</td><td>2:20</td><td>4:40</td><td>5:50</td><td>11:40</td><td>19:15</td></tr>
+                <tr><td>1:20</td><td>2:40</td><td>5:20</td><td>6:40</td><td>13:20</td><td>22:00</td></tr>
+                <tr><td>1:30</td><td>3:00</td><td>6:00</td><td>7:30</td><td>15:00</td><td>24:45</td></tr>
+                <tr><td>1:40</td><td>3:20</td><td>6:40</td><td>8:20</td><td>16:40</td><td>27:30</td></tr>
+                <tr><td>1:50</td><td>3:40</td><td>7:20</td><td>9:10</td><td>18:20</td><td>30:15</td></tr>
+                <tr><td>2:00</td><td>4:00</td><td>8:00</td><td>10:00</td><td>20:00</td><td>33:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch15">
+          <div class="chapter-head">
+            <span class="chapter-num">15</span>
+            <h2 class="chapter-title">Mental Preparation</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">15.1</span>Pre-Race Routine</h3>
+          <ul class="term-list">
+            <li><strong>Why it matters:</strong> a consistent routine (warm-up, food timing, gear check, mental cues) reduces decision fatigue and anxiety on race day by making the unfamiliar (the meet) feel familiar (the routine).</li>
+            <li><strong>Building one:</strong> develop your routine in low-stakes practice meets first, then keep it consistent at every meet afterward — the routine itself becomes a source of confidence over time.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">15.2</span>Visualization</h3>
+          <ul class="term-list">
+            <li>Mentally rehearse the full race — start, each wall, the pacing plan, the finish — in as much sensory detail as possible (the feel of the water, the sound of the crowd, the effort level at each phase)</li>
+            <li>Useful both in the days before a meet and in the minutes before stepping on the block, in a shorter, more focused form</li>
+            <li>Rehearsing how you'll respond to adversity (a bad start, going out too fast, a tough third 100) is as valuable as rehearsing the ideal race — races rarely go exactly to plan, and a swimmer who has "practiced" problem-solving mentally adapts faster</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">15.3</span>Managing Race-Day Nerves</h3>
+          <ul class="term-list">
+            <li><strong>Reframe, don't suppress:</strong> physical nervousness (elevated heart rate, butterflies) is the same physiological state as excitement — athletes who relabel nerves as "I'm ready" rather than "I'm scared" tend to perform better than those who try to calm down entirely.</li>
+            <li><strong>Breathing:</strong> slow, controlled breathing in the minutes before a race (e.g., a slower exhale than inhale) activates the parasympathetic nervous system and reduces the physical edge of nerves without eliminating useful activation.</li>
+            <li><strong>Process over outcome focus:</strong> shifting attention to specific, controllable process cues (stroke count off the wall, breathing pattern, a relaxed jaw) rather than outcome thoughts (place, time, opponents) keeps a swimmer present and reduces pressure-induced tightness.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">15.4</span>After the Race</h3>
+          <ul class="term-list">
+            <li>Review honestly but unemotionally — what was the actual splits/plan execution, separate from how the result feels in the moment</li>
+            <li>One good or bad race is a data point, not a verdict — the swimmers who improve fastest treat both well-executed and poorly-executed races as information for the next training block</li>
+            <li>Physical cool-down (an easy swim post-race) matters for recovery between races at a meet, not just for the final race of the day</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <div class="part-divider">
+          <div class="rope"></div>
+          <div class="part-label">Part IV</div>
+          <h2>The Quick-Reference Core</h2>
+        </div>
+        <p>This is the part you actually tear out and tape to your water bottle — the conversions, charts, and glossary you need mid-practice or on deck at a meet, without flipping through technique explanations to find them.</p>
+
+        <section class="chapter" id="ch16">
+          <div class="chapter-head">
+            <span class="chapter-num">16</span>
+            <h2 class="chapter-title">Pool & Course Conversions</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">16.1</span>Course Types</h3>
+          <ul class="term-list">
+            <li><strong>SCY — Short Course Yards:</strong> 25-yard pool. Standard for most US high school, college, and club season competition.</li>
+            <li><strong>SCM — Short Course Meters:</strong> 25-meter pool. Used internationally and for some US club short-course meets.</li>
+            <li><strong>LCM — Long Course Meters:</strong> 50-meter pool. The Olympic/World Championship standard; US Summer Nationals and international competition.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">16.2</span>Approximate Time Conversion Factors</h3>
+          <p>These are commonly used estimation factors, not exact predictors — actual conversion varies by individual, stroke, and distance because of differing turn frequency and underwater work between course lengths.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Conversion</th><th>Approx. Factor</th><th>Example (100 Free)</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">SCY → LCM</td><td class="mono">× 1.11</td><td>0:50 SCY ≈ 0:55–0:56 LCM</td></tr>
+                <tr><td class="mono">LCM → SCY</td><td class="mono">× 0.90</td><td>1:00 LCM ≈ 0:54 SCY</td></tr>
+                <tr><td class="mono">SCY → SCM</td><td class="mono">× 1.04</td><td>0:50 SCY ≈ 0:52 SCM</td></tr>
+                <tr><td class="mono">SCM → LCM</td><td class="mono">× 1.07</td><td>0:55 SCM ≈ 0:59 LCM</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Conversions get less reliable the longer the race (more turns compound small per-turn differences) and vary noticeably by stroke (breaststroke and fly, with more underwater work per turn, often convert differently than freestyle).</p>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch17">
+          <div class="chapter-head">
+            <span class="chapter-num">17</span>
+            <h2 class="chapter-title">Stroke Count & Distance Per Stroke (DPS)</h2>
+          </div>
+          <p>Stroke count is one of the most underused tools in a swimmer's self-coaching kit. Counting strokes per length tells you, instantly and without a watch, whether you're swimming efficiently or just thrashing faster.</p>
+
+          <h3 class="sub"><span class="sub-num">17.1</span>Why It Matters</h3>
+          <ul class="term-list">
+            <li>A rising stroke count at the same pace means efficiency is breaking down (usually under fatigue) — your body is compensating for a weakening catch/pull with more, shorter strokes</li>
+            <li>A falling stroke count at the same pace over a training cycle is one of the clearest signs that technique work is paying off</li>
+            <li>Knowing your stroke count to the wall (e.g., "I take 6 strokes from the flags to the wall in backstroke") lets you judge distance without looking, which is essential for backstroke and helps freestyle/fly/breast turns too</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">17.2</span>How to Measure It</h3>
+          <ul class="term-list">
+            <li>Count one arm's strokes only (e.g., count every time your right hand enters the water) for a consistent, repeatable number</li>
+            <li>Test stroke count at a few different paces — easy, moderate, race pace — since count naturally rises somewhat as speed increases; the goal is the lowest count sustainable at a given pace, not the lowest count possible at any cost</li>
+            <li>Re-test every few weeks during a training block to track technical progress independent of fitness gains</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">17.3</span>Typical Stroke Count Ranges <span style="font-weight:400; color:var(--slate); font-size:14px;">(25y/m pool, per length, one-arm count)</span></h3>
+          <p>Highly individual (height and stroke length vary enormously) — use these as rough orientation, not targets to force.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Freestyle</th><th>Backstroke</th></tr></thead>
+              <tbody>
+                <tr><td>Beginner/developing</td><td class="mono">16–20+</td><td class="mono">16–20+</td></tr>
+                <tr><td>Intermediate</td><td class="mono">12–16</td><td class="mono">12–16</td></tr>
+                <tr><td>Advanced/competitive</td><td class="mono">8–12</td><td class="mono">8–12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch18">
+          <div class="chapter-head">
+            <span class="chapter-num">18</span>
+            <h2 class="chapter-title">Terminology Glossary</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bilateral breathing</strong></td><td>Breathing on both sides, typically every 3 strokes in freestyle</td></tr>
+                <tr><td><strong>Broken swim</strong></td><td>A longer swim split into segments with brief rest, used to hit faster paces than possible unbroken</td></tr>
+                <tr><td><strong>CSS (Critical Swim Speed)</strong></td><td>A calculated threshold pace from 200/400 time trials, used to set training paces</td></tr>
+                <tr><td><strong>Descend</strong></td><td>A set where each successive rep gets faster</td></tr>
+                <tr><td><strong>Distance per stroke (DPS)</strong></td><td>How far the body travels per arm stroke; a core efficiency metric</td></tr>
+                <tr><td><strong>Dolphin kick</strong></td><td>The undulating kick used in butterfly and off every wall in streamline</td></tr>
+                <tr><td><strong>DQ</strong></td><td>Disqualification — typically for a stroke, turn, or start rule violation</td></tr>
+                <tr><td><strong>EVF (Early Vertical Forearm)</strong></td><td>Setting the forearm/hand to a vertical, water-catching position early in the freestyle/backstroke pull</td></tr>
+                <tr><td><strong>Falling asleep on the wall</strong></td><td>Coaching slang for a slow, lazy push-off after a turn</td></tr>
+                <tr><td><strong>Gallop / hypoxic set</strong></td><td>A set built around controlled-breath-count training (e.g., breathe every 5, 7, 9 strokes) to build CO2 tolerance</td></tr>
+                <tr><td><strong>IM (Individual Medley)</strong></td><td>A race or set swum in the order fly, back, breast, free</td></tr>
+                <tr><td><strong>Negative split</strong></td><td>Swimming the second half of a race/rep faster than the first half</td></tr>
+                <tr><td><strong>Pace clock / Pace interval</strong></td><td>The clock used to time intervals; the interval is the total time allotted per rep including rest</td></tr>
+                <tr><td><strong>Pull buoy</strong></td><td>A foam float worn between the thighs to remove the kick and isolate the upper-body pull</td></tr>
+                <tr><td><strong>RPE</strong></td><td>Rate of Perceived Effort, a 1–10 self-rated intensity scale</td></tr>
+                <tr><td><strong>Sculling</strong></td><td>A drill technique of small figure-8 hand movements used to build feel for the water/catch</td></tr>
+                <tr><td><strong>Streamline</strong></td><td>The tight, extended body position used off every start and turn for minimum drag</td></tr>
+                <tr><td><strong>Taper</strong></td><td>A planned reduction in training volume before a key competition to maximize freshness</td></tr>
+                <tr><td><strong>Yardage / meterage</strong></td><td>Total distance swum in a practice, the primary measure of training volume</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch19">
+          <div class="chapter-head">
+            <span class="chapter-num">19</span>
+            <h2 class="chapter-title">Equipment Guide</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Equipment</th><th>What It's For</th><th>When to Use It</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Kickboard</strong></td><td>Isolates the kick, keeps the upper body stable and head up</td><td>Basic kick sets, especially for beginners learning kick mechanics</td></tr>
+                <tr><td><strong>Pull buoy</strong></td><td>Removes the kick, isolates the upper-body pull</td><td>Pull sets, building catch/pull strength and feel without leg compensation</td></tr>
+                <tr><td><strong>Fins</strong></td><td>Increases kick propulsion and ankle flexibility, helps maintain body position at slower technical paces</td><td>Drill work, kick sets, technique work where speed needs to match stroke tempo</td></tr>
+                <tr><td><strong>Paddles</strong></td><td>Increases resistance/surface area on the pull, builds pulling strength and catch awareness</td><td>Pull sets and some technique work; introduce gradually, can stress shoulders if overused</td></tr>
+                <tr><td><strong>Snorkel (center-mount)</strong></td><td>Removes the need to turn the head to breathe</td><td>Technique-focused freestyle work, allows total focus on body position/rotation</td></tr>
+                <tr><td><strong>Drag suit / parachute</strong></td><td>Adds resistance to build power</td><td>Sprint and power-focused sets, used sparingly to avoid overloading technique</td></tr>
+                <tr><td><strong>Tempo trainer</strong></td><td>An audible metronome clipped to a cap or goggles to set stroke rate</td><td>Stroke rate work, pacing practice, building rhythm awareness</td></tr>
+                <tr><td><strong>Stretch cords / bands</strong></td><td>Resisted dryland or in-water pulling resistance</td><td>Dryland strength work, shoulder stability exercises (Section 11.2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch20">
+          <div class="chapter-head">
+            <span class="chapter-num">20</span>
+            <h2 class="chapter-title">Nutrition & Hydration Basics</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">20.1</span>Daily Fueling</h3>
+          <ul class="term-list">
+            <li>Swimming is a high-volume endurance sport for most competitive swimmers — carbohydrate needs are generally higher than casual exercisers assume, especially during heavy training blocks</li>
+            <li>Protein spread across the day (not just post-workout) supports the muscle repair demands of frequent training sessions</li>
+            <li>Hydration matters more in swimming than swimmers often realize, because the sensation of thirst is blunted in water and sweat loss isn't visually obvious the way it is in dryland sports</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">20.2</span>Around Training/Racing</h3>
+          <ul class="term-list">
+            <li><strong>Pre-workout:</strong> a carbohydrate-containing snack 1–2 hours before a hard session helps performance; very heavy or high-fat meals close to practice often cause GI discomfort in the water.</li>
+            <li><strong>During long sessions/meets:</strong> for sessions over ~90 minutes or multi-race meet days, small amounts of carbohydrate (sports drink, gels, fruit) between events helps maintain energy across the day.</li>
+            <li><strong>Post-workout:</strong> combining carbohydrate and protein within a couple hours after a hard or long session supports recovery, particularly important for swimmers training multiple times per day.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">20.3</span>General Notes</h3>
+          <p>Specific nutrition needs vary substantially by age, training volume, body composition goals, and individual health factors. Swimmers with significant performance or weight goals, disordered eating concerns, or medical conditions should work with a registered sports dietitian rather than relying on generic guidance.</p>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch21">
+          <div class="chapter-head">
+            <span class="chapter-num">21</span>
+            <h2 class="chapter-title">Injury Prevention & Common Issues</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">21.1</span>Swimmer's Shoulder</h3>
+          <ul class="term-list">
+            <li><strong>What it is:</strong> an umbrella term for shoulder pain/impingement from the repetitive overhead motion of swimming — the single most common overuse injury in the sport, given the tens of thousands of strokes a competitive swimmer's shoulder takes per week.</li>
+            <li><strong>Contributing factors:</strong> muscular imbalance (overdeveloped internal rotators/pull muscles relative to external rotators and scapular stabilizers), poor technique (crossover at entry, dropped elbow recovery), and sudden volume or paddle-use increases.</li>
+            <li><strong>Prevention:</strong> the rotator cuff and scapular stability work in Section 11.2 is the highest-yield prevention strategy; gradual volume progression and technique correction (especially entry width) matter as much as any single exercise.</li>
+            <li><strong>When to see a professional:</strong> persistent pain that doesn't resolve with rest, pain that changes stroke mechanics, or any sharp/acute pain warrants evaluation by a sports medicine physician or physical therapist rather than "swimming through it."</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">21.2</span>Breaststroker's Knee</h3>
+          <ul class="term-list">
+            <li><strong>What it is:</strong> medial knee pain from the repetitive valgus stress (inward knee angle) of the whip kick.</li>
+            <li><strong>Prevention:</strong> symmetric kick mechanics (Section 3.2), avoiding excessive kick volume increases, and general hip/knee mobility and strength work.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">21.3</span>Low Back Strain</h3>
+          <ul class="term-list">
+            <li><strong>Common cause:</strong> excessive lumbar hyperextension in butterfly and breaststroke undulation, or overarching to keep the head/chest up in any stroke.</li>
+            <li><strong>Prevention:</strong> core stability work (Section 11.1), and technique cues that emphasize moving from the hips/thoracic spine rather than over-arching the lower back.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">21.4</span>General Overuse Prevention Principles</h3>
+          <ul class="plain-list">
+            <li>Increase training volume gradually — a common guideline is no more than roughly 10% week-over-week volume increase during build phases</li>
+            <li>Build in regular technique-focused, lower-intensity sessions even during high-volume training blocks; fatigue degrades technique, and degraded technique is itself an injury risk factor</li>
+            <li>Treat soreness that's symmetric and fades within a day or two as normal training adaptation; treat sharp, one-sided, or worsening pain as a signal to back off and assess</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+        <section class="chapter" id="ch22">
+          <div class="chapter-head">
+            <span class="chapter-num">22</span>
+            <h2 class="chapter-title">Open Water Swimming Essentials</h2>
+          </div>
+
+          <h3 class="sub"><span class="sub-num">22.1</span>Sighting</h3>
+          <ul class="term-list">
+            <li><strong>Technique:</strong> lift the eyes (not the whole head) just above the surface for a brief moment, look forward at a landmark/buoy, then rotate to breathe on the next stroke rather than stacking the sight and the breath into one long disruption.</li>
+            <li><strong>Frequency:</strong> sight more often in choppy water or crowded fields (every 6–8 strokes), less often in calm, clear conditions (every 10–15+ strokes) once a straight line is established.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">22.2</span>Drafting</h3>
+          <ul class="term-list">
+            <li><strong>Why it works:</strong> swimming directly behind or slightly to the side of another swimmer's hip reduces drag meaningfully, similar to drafting in cycling — a real and legal tactic in most open-water and triathlon events.</li>
+            <li><strong>Practice:</strong> drafting in a pack requires comfort with contact and turbulence that feels very different from solo pool swimming; practicing in group open-water sessions before race day prevents this from being a surprise mid-race.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">22.3</span>Course & Race-Day Logistics</h3>
+          <ul class="plain-list">
+            <li>Study the course map and buoy turn pattern in advance — knowing whether turns are to the left or right changes positioning strategy</li>
+            <li>Position at the start based on goal pace, not bravado — starting in a much faster group than your pace invites unnecessary contact and panic</li>
+            <li>Practice sighting and navigation specifically in open water before a key event; pool swimming alone doesn't build this skill</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">22.4</span>Wetsuits <span style="font-weight:400; color:var(--slate); font-size:14px;">(where permitted)</span></h3>
+          <ul class="term-list">
+            <li><strong>Effect:</strong> wetsuits add buoyancy (which can improve body position, especially for swimmers with poor natural buoyancy) and some thermal protection; the trade-off is reduced shoulder flexibility for the catch and pull.</li>
+            <li><strong>Practice:</strong> always practice swimming in a wetsuit before race day if one will be worn — the altered feel and restricted rotation surprise first-time wetsuit swimmers and are worth adapting to in advance.</li>
+          </ul>
+
+          <h3 class="sub"><span class="sub-num">22.5</span>Safety</h3>
+          <ul class="plain-list">
+            <li>Never swim open water alone without a clear safety plan — a buddy, a support boat/paddler, or a supervised group session</li>
+            <li>Bright cap colors and (where appropriate) a tow float/safety buoy meaningfully improve visibility to boats and other water users</li>
+            <li>Know local conditions — currents, tides, water temperature, and cold-water acclimatization needs vary enormously by venue and season</li>
+          </ul>
+          <a class="top-link" href="#main-content">↑ Back to top</a>
+        </section>
+
+      </div>
+    </main>
+
+    <footer>
+      <div class="rope"></div>
+      <div class="foot-title">The Swimmer's Yardage Book</div>
+      <div>Keep it on the pool deck. Keep it in the swim bag.</div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const laneNav = document.getElementById('laneNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = laneNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  laneNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      laneNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Active tab highlighting on scroll
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const sections = tabs.map(t => document.querySelector(t.getAttribute('href'))).filter(Boolean);
+  function onScroll(){
+    let current = null;
+    const threshold = window.innerHeight * 0.35;
+    for(const sec of sections){
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= threshold) current = sec;
+    }
+    tabs.forEach(t => t.classList.remove('active'));
+    if(current){
+      const id = '#' + current.id;
+      const match = tabs.find(t => t.getAttribute('href') === id);
+      if(match) match.classList.add('active');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Clock numerals
+  const face = document.getElementById('clockFace');
+  for(let i=0;i<12;i++){
+    const angle = i*30;
+    const tick = document.createElement('div');
+    tick.className = 'tick' + (i%3===0 ? ' major':'');
+    tick.style.transform = `rotate(${angle}deg)`;
+    face.appendChild(tick);
+  }
+  const labels = [60,15,30,45];
+  const positions = [
+    {x:'50%', y:'14%'}, {x:'86%', y:'50%'}, {x:'50%', y:'86%'}, {x:'14%', y:'50%'}
+  ];
+  labels.forEach((lab,i)=>{
+    const el = document.createElement('div');
+    el.className = 'clock-num';
+    el.style.left = positions[i].x;
+    el.style.top = positions[i].y;
+    el.textContent = lab;
+    face.appendChild(el);
+  });
+</script>
+
+</body>
+</html>
